@@ -31,7 +31,6 @@
     <div class="card"><h3 data-scramble>3. Fix and download</h3><p>Accept, edit or reject each suggestion, then download your resume as TXT, PDF or Word.</p></div>
   </section>
 </div>
-
 <div data-page="analyze" hidden>
   <section class="card" id="input">
     <h2 data-scramble>Upload your resume</h2>
@@ -43,7 +42,6 @@
     <p class="msg" id="fileMsg" role="status"></p>
     <h2 data-scramble>Paste Your Resume</h2>
     <textarea id="resume" rows="10" aria-label="Resume text" placeholder="Paste the full text of your resume"></textarea>
-
     <h3>Target role <small>optional, but needed for match scores</small></h3>
     <div class="fields">
       <label>Company name<input id="company"></label>
@@ -61,7 +59,6 @@
     </div>
     <p class="msg" id="formMsg" role="alert"></p>
   </section>
-
   <section class="card" id="progress" hidden>
     <div class="analysis">
       <svg class="lattice" viewBox="0 0 120 120" aria-hidden="true" id="lattice"></svg>
@@ -73,9 +70,7 @@
       <button id="stop" hidden>Stop AI step</button>
     </div>
   </section>
-
 </div>
-
   <div data-page="results" id="results" hidden>
     <p class="banner" id="demoBanner" hidden>DEMO: these results are for the built-in sample resume, not yours.</p>
     <section class="card">
@@ -93,22 +88,18 @@
       </div>
       <div class="cats" id="cats"></div>
     </section>
-
     <section class="card two">
       <div><h3>Keyword match</h3><div id="kwBar" class="kwbar"><i></i></div><h4>Matched</h4><div class="chips" id="matched"></div><h4>Missing</h4><div class="chips" id="missing"></div></div>
       <div><h3>Strengths</h3><ul id="strengths"></ul><h3>Weaknesses</h3><ul id="weaknesses"></ul></div>
     </section>
-
     <section class="card two">
       <div><h3>Extracted details</h3><dl id="extracted"></dl></div>
       <div><h3>Resume preview</h3><pre id="preview" tabindex="0"></pre></div>
     </section>
-
     <section class="card" id="companyCard">
       <h3 id="companyHead">Role analysis</h3>
       <div id="companyBody"></div>
     </section>
-
     <section class="card">
       <div class="row between"><h2>Recommendations</h2><button id="skip">Skip animations</button></div>
       <p class="msg" id="aiMsg" role="status"></p>
@@ -120,7 +111,6 @@
       </div>
       <p class="msg" id="applyMsg" role="status"></p>
     </section>
-
     <section class="card">
       <h2>Review and download</h2>
       <label>Revised resume (you can edit it here)<textarea id="revised" rows="10"></textarea></label>
