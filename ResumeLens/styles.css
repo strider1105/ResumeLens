@@ -56,7 +56,6 @@ textarea{resize:vertical}
 .msg{margin:6px 0;font-size:13px;color:var(--muted);min-height:1em}
 .msg.err{color:light-dark(#b91c1c,#fca5a5)}
 .banner{background:color-mix(in srgb,var(--amber) 22%,var(--bg));border:1px solid var(--amber);border-radius:12px;padding:10px 14px;font-weight:600}
-/* squash switch */
 #theme{width:64px;height:34px;padding:3px;border-radius:20px;position:relative}
 .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#111;display:grid;place-items:center;transition:left .4s cubic-bezier(.5,1.7,.5,1),background .3s}
 .knob span{grid-area:1/1;transition:opacity .3s,transform .4s}
@@ -66,7 +65,6 @@ textarea{resize:vertical}
 [data-theme=dark] .sun{opacity:0;transform:rotate(90deg)}
 .knob.squash{animation:squash .4s}
 @keyframes squash{35%{transform:scale(1.35,.7)}65%{transform:scale(.85,1.12)}}
-/* progress */
 .analysis{display:flex;flex-direction:column;align-items:center;gap:14px}
 .lattice{width:130px;height:130px}
 .lattice line{stroke:var(--blue);stroke-opacity:.35;stroke-width:1;stroke-dasharray:4 3;animation:flow 1.2s linear infinite}
@@ -79,12 +77,10 @@ textarea{resize:vertical}
 .dial{--p:0;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:radial-gradient(closest-side,var(--bg) 78%,transparent 80%),conic-gradient(var(--blue) calc(var(--p)*1%),var(--line) 0)}
 .dial #pct{font-size:13px;font-weight:700;color:var(--ink)}
 #stages{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-/* status marks */
 .mark{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
 .mark::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#94a3b8)}
 .green{--c:var(--green)}.yellow{--c:var(--amber)}.red{--c:var(--red)}.blue{--c:var(--blue)}.gray{--c:#94a3b8}
 .blue::before{animation:pulse 1s infinite}
-/* results */
 .scorehead{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
 .scorehead>div:last-child{flex:1;min-width:220px}
 .gauge{position:relative;width:170px;height:170px}
