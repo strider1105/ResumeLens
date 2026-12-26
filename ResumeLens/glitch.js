@@ -1,4 +1,3 @@
-/* LetterGlitch from React Bits (reactbits.dev), ported from React to plain JavaScript. */
 window.startLetterGlitch = (() => {
 "use strict";
 const DEFAULT_CHARACTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$&*()-_+=/[]{};:<>.,0123456789';
@@ -10,13 +9,11 @@ const INTRO_SECONDS = 1.4;
 const REST_RATE = 0.2;
 const GLITCH_RATE = 0.1;
 const MAX_WALKERS = 48;
-
 const VERTEX = `#version 300 es
 void main() {
   vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }`;
-
 const FRAGMENT = `#version 300 es
 precision highp float;
 precision highp int;
@@ -107,13 +104,11 @@ void main() {
   }
   outColor = color + uBackground * (1.0 - color.a);
 }`;
-
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const smoother = value => {
   const x = clamp(value, 0, 1);
   return x * x * x * (x * (x * 6 - 15) + 10);
 };
-
 const compile = (gl, type, source) => {
   const shader = gl.createShader(type);
   if (!shader) return null;
@@ -123,7 +118,6 @@ const compile = (gl, type, source) => {
   gl.deleteShader(shader);
   return null;
 };
-
 const link = gl => {
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
@@ -148,7 +142,6 @@ const link = gl => {
   }
   return { program, uniforms };
 };
-
 return (container, canvas, settingsRef) => {
         const gl = canvas?.getContext('webgl2', {
       alpha: true,
@@ -158,7 +151,6 @@ return (container, canvas, settingsRef) => {
       stencil: false
     });
     if (!container || !canvas || !gl) return undefined;
-
     const program = link(gl);
     if (!program) return undefined;
     const u = program.uniforms;
@@ -179,7 +171,6 @@ return (container, canvas, settingsRef) => {
     const atlasContext = atlas.getContext('2d');
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     if (!atlasContext) return undefined;
-
     const colorCache = new Map();
     const parse = value => {
       const key = String(value);
@@ -197,7 +188,6 @@ return (container, canvas, settingsRef) => {
       colorCache.set(key, rgb);
       return rgb;
     };
-
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const view = { width: 1, height: 1, ratio: 1 };
     const grid = { cols: 0, rows: 0, cellW: 0, cellH: 0, originX: 0, originY: 0, atlasColumns: 1 };
@@ -235,20 +225,16 @@ return (container, canvas, settingsRef) => {
     let last = 0;
     let visible = true;
     let alive = true;
-
     const randomGlyph = () => pool[(Math.random() * pool.length) | 0];
     const randomColor = () => (Math.random() * colorCount) | 0;
-
     const restValue = (i, appear = 1) =>
       luck[i] < settingsRef.current.density ? Math.round(level[i] * 255 * appear) : 0;
-
     const cellAt = (x, y) => {
       const c = Math.floor((x - grid.originX) / grid.cellW);
       const r = Math.floor((y - grid.originY) / grid.cellH);
       if (c < 0 || r < 0 || c >= grid.cols || r >= grid.rows) return -1;
       return r * grid.cols + c;
     };
-
     const ignite = (i, strength, holdTime, fadeTime, color, after = 0) => {
       if (slot[i] < 0) {
         slot[i] = activeCount;
@@ -268,7 +254,6 @@ return (container, canvas, settingsRef) => {
       fade[i] = Math.max(fade[i], fadeTime);
       delay[i] = Math.min(delay[i], after);
     };
-
     const release = k => {
       const i = active[k];
       const moved = active[--activeCount];
@@ -278,7 +263,6 @@ return (container, canvas, settingsRef) => {
       heat[i] = 0;
       data[i * 4 + 2] = 0;
     };
-
     const buildType = () => {
       const s = settingsRef.current;
       const size = s.fontSize * view.ratio;
@@ -327,14 +311,12 @@ return (container, canvas, settingsRef) => {
       }
       return { resized, charsChanged };
     };
-
     const birthTime = (c, r, cols, rows) => {
       const dx = (c + 0.5) / cols - 0.5;
       const dy = (r + 0.5) / rows - 0.5;
       const radial = Math.min(1, Math.hypot(dx, dy * 0.8) * 1.6);
       return INTRO_SECONDS * (0.3 * radial + 0.7 * Math.random() ** 1.3);
     };
-
     const buildGrid = () => {
       const cols = Math.ceil(canvas.width / grid.cellW) + 1;
       const rows = Math.ceil(canvas.height / grid.cellH) + 1;
@@ -391,7 +373,6 @@ return (container, canvas, settingsRef) => {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
       dirty = false;
     };
-
     const syncType = () => {
       const s = settingsRef.current;
       const key = `${s.fontSize * view.ratio}|${s.fontFamily}|${s.spacing}|${s.characters}`;
@@ -404,7 +385,6 @@ return (container, canvas, settingsRef) => {
         dirty = true;
       }
     };
-
     const syncPalette = () => {
       const s = settingsRef.current;
       const key = s.colors.join(',');
@@ -422,11 +402,9 @@ return (container, canvas, settingsRef) => {
       }
       dirty = true;
     };
-
     const addWalker = walker => {
       if (walkers.length < MAX_WALKERS) walkers.push({ carry: 0, after: 0, wiggle: 0, branch: 0, ...walker });
     };
-
     const spawnTear = (x, y) => {
       const center = cellAt(x, y);
       if (center < 0) return;
@@ -455,7 +433,6 @@ return (container, canvas, settingsRef) => {
         });
       }
     };
-
     const spawnRays = (x, y) => {
       const reach = Math.min(view.width, view.height) * view.ratio;
       const rays = 5 + ((Math.random() * 3) | 0);
@@ -475,7 +452,6 @@ return (container, canvas, settingsRef) => {
         });
       }
     };
-
     const spawnBurst = (x, y) => {
       const center = cellAt(x, y);
       if (center < 0) return;
@@ -483,7 +459,6 @@ return (container, canvas, settingsRef) => {
       if (settingsRef.current.clickEffect === 'burst') spawnRays(x, y);
       else spawnTear(x, y);
     };
-
     const stepWalkers = dt => {
       for (let k = walkers.length - 1; k >= 0; k--) {
         const w = walkers[k];
@@ -527,7 +502,6 @@ return (container, canvas, settingsRef) => {
         if (w.life <= 0) walkers.splice(k, 1);
       }
     };
-
     const ambient = dt => {
       const s = settingsRef.current;
       if (reduce || s.speed <= 0 || !count) return;
@@ -566,7 +540,6 @@ return (container, canvas, settingsRef) => {
         }
       }
     };
-
     const excite = dt => {
       const s = settingsRef.current;
       if (pointer.presence < 0.02 || reduce || !count) return;
@@ -613,7 +586,6 @@ return (container, canvas, settingsRef) => {
         );
       }
     };
-
     const settle = dt => {
       const s = settingsRef.current;
       const tempo = Math.max(s.speed, 0.5);
@@ -648,7 +620,6 @@ return (container, canvas, settingsRef) => {
         k++;
       }
     };
-
     const reveal = dt => {
       if (!introLeft) return;
       const s = settingsRef.current;
@@ -672,7 +643,6 @@ return (container, canvas, settingsRef) => {
       dirty = true;
       if (!pending) introLeft = false;
     };
-
     const frame = now => {
       raf = 0;
       if (resizePending) {
@@ -708,7 +678,6 @@ return (container, canvas, settingsRef) => {
       excite(dt);
       stepWalkers(dt);
       settle(dt);
-
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.disable(gl.BLEND);
       gl.useProgram(program.program);
@@ -758,11 +727,9 @@ return (container, canvas, settingsRef) => {
       if (busy) raf = requestAnimationFrame(frame);
       else last = 0;
     };
-
     function wake() {
       if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
     }
-
     let resizePending = false;
     const applyResize = () => {
       const s = settingsRef.current;
@@ -774,12 +741,10 @@ return (container, canvas, settingsRef) => {
       syncType();
       if (grid.cols) buildGrid();
     };
-
     const resize = () => {
       resizePending = true;
       wake();
     };
-
     const locate = event => {
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
@@ -793,12 +758,10 @@ return (container, canvas, settingsRef) => {
         pointer.fresh = false;
       }
     };
-
     const onPointerMove = event => {
       locate(event);
       wake();
     };
-
     const onPointerDown = event => {
       locate(event);
       const s = settingsRef.current;
@@ -806,26 +769,21 @@ return (container, canvas, settingsRef) => {
       spawnBurst(pointer.x, pointer.y);
       wake();
     };
-
     const onPointerUp = event => {
       if (event.pointerType !== 'mouse') pointer.inside = false;
     };
-
     const onPointerLeave = () => {
       pointer.inside = false;
       wake();
     };
-
     const onVisibility = () => {
       last = 0;
       wake();
     };
-
     const onFonts = () => {
       typeKey = '';
       wake();
     };
-
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     const intersection = new IntersectionObserver(entries => {
@@ -844,8 +802,6 @@ return (container, canvas, settingsRef) => {
     document.addEventListener('visibilitychange', onVisibility);
     document.fonts?.addEventListener?.('loadingdone', onFonts);
     resize();
-    
-
     return wake;
 };
 })();
