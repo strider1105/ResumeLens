@@ -1,4 +1,3 @@
-/* Pure analysis logic: no DOM. Every score comes from here, so it is reproducible. */
 (function (root) {
 "use strict";
 const SKILLS = ("javascript,typescript,python,java,c++,c#,go,rust,ruby,php,swift,kotlin,sql,nosql,html,css,react,next.js,vue,angular,node.js,express,django,flask,fastapi,spring,.net,tailwind,redux,graphql,rest api,microservices,postgresql,mysql,mongodb,redis,elasticsearch,kafka,spark,hadoop,airflow,dbt,snowflake,aws,azure,gcp,docker,kubernetes,terraform,ansible,jenkins,github actions,ci/cd,git,linux,machine learning,deep learning,nlp,computer vision,tensorflow,pytorch,scikit-learn,pandas,numpy,data analysis,data visualization,statistics,tableau,power bi,excel,a/b testing,etl,data modeling,figma,ux research,wireframing,prototyping,accessibility,seo,sem,google analytics,content strategy,copywriting,salesforce,hubspot,crm,sales,negotiation,marketing,project management,product management,agile,scrum,jira,stakeholder management,leadership,mentoring,communication,teamwork,problem solving,unit testing,jest,cypress,selenium,playwright,test automation,security,oauth,devops,observability,prometheus,grafana,system design,financial modeling,accounting,forecasting,budgeting,gaap,sap,recruiting,onboarding,customer service,supply chain,logistics,autocad,solidworks,patient care,curriculum design").split(",");
@@ -17,7 +16,6 @@ function findSkills(text) {
 }
 const isBullet = l => /^\s*([•\-*▪●◦‣–]|\d+[.)])\s+/.test(l);
 const strip = l => l.replace(/^\s*([•\-*▪●◦‣–]|\d+[.)])\s+/, "").trim();
-
 function parse(text) {
   const lines = text.replace(/\r/g, "").split("\n");
   const sections = {header: []}; let cur = "header";
@@ -38,7 +36,6 @@ function parse(text) {
   const words = (text.match(/\b[\w'+#.-]+\b/g) || []).length;
   return {sections, contact, bullets, words, lines, skills: findSkills(text)};
 }
-
 function jdTerms(jd) {
   const req = [], pref = []; let mode = "req";
   for (const line of jd.split(/\n|(?<=\.)\s+/)) {
@@ -57,17 +54,14 @@ function jdTerms(jd) {
   const other = Object.keys(count).filter(w => count[w] > 1 && !known.includes(w)).sort((a, b) => count[b] - count[a]).slice(0, 8);
   return {required, preferred, other};
 }
-
 const ratio = (a, b) => b ? a / b : 0;
 const clamp = n => Math.max(0, Math.min(100, Math.round(n)));
-
 function analyze(text, job) {
   const p = parse(text), jd = [job.description, job.requirements].filter(Boolean).join("\n").trim();
   const terms = jdTerms(jd), all = [...terms.required, ...terms.preferred, ...terms.other];
   const matched = all.filter(t => has(text, t)), missing = all.filter(t => !has(text, t));
   const s = p.sections, issues = [];
   const add = (category, priority, original, revised, reason, benefit) => issues.push({category, priority, original, revised, reason, benefit, source: "Rule check"});
-
   if (!p.contact.email) add("Critical fixes","High","","","No email address was found.","Lets a recruiter reach you.");
   if (!p.contact.phone) add("Critical fixes","High","","","No phone number was found.","Gives a second way to reach you.");
   for (const k of ["experience","education","skills"]) if (!s[k]) add("Critical fixes","High","","",`No "${k}" section heading was detected. Use a standard heading.`,"Helps parsers file your details correctly.");
@@ -90,10 +84,8 @@ function analyze(text, job) {
   if (p.bullets.some(b => /\b(I|my|me)\b/.test(b))) add("Grammar improvements","Medium","","","Some bullets use first person. Resume bullets usually drop it.","Keeps a consistent professional voice.");
   if (terms.required.some(t => !has(text, t))) add("Keyword improvements","High","","",`Required terms not found: ${terms.required.filter(t => !has(text, t)).join(", ")}. Add them only if they are true for you.`,"Raises job match.");
   if (terms.preferred.some(t => !has(text, t))) add("Keyword improvements","Medium","","",`Preferred terms not found: ${terms.preferred.filter(t => !has(text, t)).join(", ")}. Add them only if they are true for you.`,"Strengthens your application.");
-
   const wide = p.lines.filter(l => /\S(\t| {4,})\S/.test(l)).length;
   if (wide > 3) add("Formatting corrections","Medium","","","Many lines contain wide gaps or tabs, which suggests columns or tables.","A single column parses more reliably.");
-
   const expText = [...(s.experience || []), ...(s.projects || [])].join("\n");
   const sentences = text.split(/\n|(?<=[.!?])\s+/).filter(x => x.trim().length > 3);
   const avg = ratio(p.words, sentences.length);
@@ -116,8 +108,6 @@ function analyze(text, job) {
   const overall = clamp(used.reduce((a, c) => a + c.score * c.weight, 0) / used.reduce((a, c) => a + c.weight, 0));
   return {parsed: p, terms, matched, missing, categories, overall, issues};
 }
-
-/* Facts present in a suggestion but absent from the resume. */
 function newFacts(revised, resume) {
   const nums = t => (t.match(/\d+(?:[.,]\d+)*/g) || []).map(n => n.replace(/,/g, ""));
   const have = new Set(nums(resume));
